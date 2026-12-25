@@ -82,6 +82,38 @@ npm run dev
 - Backend hosted on Railway.
 - MySQL database hosted on Railway.
 
+### Railway environment variables
+
+Set these in the Railway service (see `backend/.env.example`):
+
+```env
+SECRET_KEY=<long-random-secret>
+DEBUG=False
+ALLOWED_HOSTS=stockflow-inventory-management-production.up.railway.app
+CORS_ALLOWED_ORIGINS=https://stock-flow-inventory-management-6ok.vercel.app
+CSRF_TRUSTED_ORIGINS=https://stockflow-inventory-management-production.up.railway.app
+DB_NAME=<database-name>
+DB_USER=<database-user>
+DB_PASSWORD=<database-password>
+DB_HOST=<database-host>
+DB_PORT=<database-port>
+```
+
+`CORS_ALLOWED_ORIGINS` entries must include the scheme and must not have a
+trailing slash. The deployed Vercel origin is allowed by default in
+`backend/config/settings.py`, but setting the variable explicitly is
+recommended. After changing Railway variables, redeploy the backend.
+
+### Vercel environment variables
+
+Set the backend base URL for the frontend build:
+
+```env
+VITE_API_URL=https://stockflow-inventory-management-production.up.railway.app
+```
+
+Changes to `VITE_API_URL` require a new Vercel deployment.
+
 ## Author
 
 **M. Anil**

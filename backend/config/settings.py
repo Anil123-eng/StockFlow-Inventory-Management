@@ -202,14 +202,25 @@ REST_FRAMEWORK = {
 # CORS CONFIGURATION
 # --------------------------------------------------
 
-CORS_ALLOWED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv(
-        'CORS_ALLOWED_ORIGINS',
-        'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174'
-    ).split(',')
-    if origin.strip()
+# Local development origins plus the deployed Vercel frontend.
+# Extra origins can be added with the comma-separated CORS_ALLOWED_ORIGINS
+# environment variable (entries must not include a trailing slash).
+DEFAULT_CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:5174',
+    'http://127.0.0.1:5174',
+    'https://stock-flow-inventory-management-6ok.vercel.app',
 ]
+
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(
+    origin.strip().rstrip('/')
+    for origin in (
+        DEFAULT_CORS_ALLOWED_ORIGINS
+        + os.getenv('CORS_ALLOWED_ORIGINS', '').split(',')
+    )
+    if origin.strip()
+))
 
 
 # --------------------------------------------------

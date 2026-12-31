@@ -491,6 +491,16 @@ button {
 .product-form-actions .logout-btn {
   width: auto;
   min-height: 42px;
+  padding: 10px 18px;
+  border-color: #d5dce7;
+  background: #f3f5f8;
+  color: #344054;
+  font-weight: 650;
+}
+
+.product-form-actions .logout-btn:hover {
+  border-color: #c4ccd8;
+  background: #e8edf3;
 }
 
 .empty-products {
